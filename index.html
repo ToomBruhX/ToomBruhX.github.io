@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tom Lifshitz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #080f0e;
+      color: #d4eeea;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 48px;
+      border-bottom: 1px solid #0f2220;
+    }
+
+    .nav-logo {
+      font-size: 16px;
+      font-weight: 900;
+      color: #7dd9c8;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2d6e62;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #7dd9c8; }
+
+    .nav-cta {
+      padding: 8px 20px;
+      background: #0d9e87;
+      color: #d4eeea;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* HERO */
+    .hero {
+      padding: 72px 48px 64px;
+      border-bottom: 1px solid #0f2220;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border: 1px solid #1d3330;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #2d9e8a;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      background: #0b1917;
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0d9e87;
+    }
+
+    .hero-name {
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 0.93;
+      letter-spacing: -3.5px;
+      color: #c8e8e2;
+      margin-bottom: 6px;
+    }
+
+    .hero-name-italic {
+      font-style: italic;
+      color: #1d5a50;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2d6e62;
+      line-height: 1.75;
+      max-width: 440px;
+      margin: 28px 0 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-teal {
+      padding: 13px 26px;
+      background: #0d9e87;
+      color: #d4eeea;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+
+    .btn-teal:hover { opacity: 0.85; }
+
+    .btn-outline {
+      padding: 13px 26px;
+      background: transparent;
+      color: #2d9e8a;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid #1d3330;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      color: #7dd9c8;
+      border-color: #2d9e8a;
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid #0f2220;
+    }
+
+    .stat {
+      padding: 32px 48px;
+      border-right: 1px solid #0f2220;
+    }
+
+    .stat:nth-child(2) { background: #0b1917; }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      color: #0d9e87;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2d6e62;
+    }
+
+    /* ABOUT + PROJECTS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #0f2220;
+    }
+
+    .about-left {
+      padding: 52px 48px;
+      border-right: 1px solid #0f2220;
+    }
+
+    .about-right {
+      padding: 52px 48px;
+      background: #0b1917;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1d5a50;
+      margin-bottom: 18px;
+    }
+
+    .accent-bar {
+      height: 2px;
+      background: #0d9e87;
+      width: 32px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+    }
+
+    .about-heading {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      color: #7dd9c8;
+      margin-bottom: 14px;
+    }
+
+    .about-body {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.85;
+      color: #2d6e62;
+    }
+
+    .about-body + .about-body { margin-top: 12px; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      border: 1px solid #1d3330;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #2d9e8a;
+      background: #0b1917;
+    }
+
+    /* PROJECT CARDS */
+    .project-card {
+      background: #0d1a18;
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid #1a2e2b;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:last-child { margin-bottom: 0; }
+    .project-card:hover { border-color: #2d9e8a; }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .project-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #162422;
+      border: 1px solid #1d3330;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .badge-live {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #0b2e25;
+      color: #0d9e87;
+      border: 1px solid #1d4a3d;
+    }
+
+    .badge-wip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #1a1a0e;
+      color: #b0a030;
+      border: 1px solid #3a3a18;
+    }
+
+    .project-name {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: #7dd9c8;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2d6e62;
+      line-height: 1.7;
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 64px 48px;
+      text-align: center;
+      border-bottom: 1px solid #0f2220;
+      background: #0b1917;
+    }
+
+    .contact-heading {
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: -2.5px;
+      color: #7dd9c8;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .contact-italic {
+      font-style: italic;
+      color: #1d5a50;
+    }
+
+    .contact-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2d6e62;
+      margin-bottom: 32px;
+    }
+
+    .contact-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 22px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #080f0e;
+    }
+
+    footer p {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1d4a3d;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 48px 20px; }
+      .hero-name { font-size: 48px; letter-spacing: -2px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid #0f2220; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-left { border-right: none; border-bottom: 1px solid #0f2220; }
+      .about-left, .about-right { padding: 36px 20px; }
+      .contact { padding: 48px 20px; }
+      .contact-heading { font-size: 36px; }
+      .contact-btns { flex-direction: column; align-items: center; }
+      footer { padding: 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">Tom Lifshitz</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Say hello</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-label">
+      <div class="hero-dot"></div>
+      Available for collabs
+    </div>
+    <h1 class="hero-name">Tom<br><span class="hero-name-italic">Lifshitz.</span></h1>
+    <p class="hero-sub">Developer & builder. Working at the intersection of combat sports and tech — learning everything in public, one project at a time.</p>
+    <div class="hero-actions">
+      <button class="btn-teal" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+      <button class="btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">See my work ↓</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">1</div>
+      <div class="stat-label">App in development</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Things left to learn</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Passion for the craft</div>
+    </div>
+  </div>
+
+  <div class="about-grid" id="about">
+    <div class="about-left">
+      <p class="section-label">About me</p>
+      <div class="accent-bar"></div>
+      <h2 class="about-heading">Who I am</h2>
+      <p class="about-body">I'm Tom — a developer learning to build meaningful things on the web. I'm drawn to projects that combine deep passion with technology.</p>
+      <p class="about-body">Right now that means combat sports. I want to build tools that do the sport justice.</p>
+      <div class="tags">
+        <span class="tag">MMA</span>
+        <span class="tag">Boxing</span>
+        <span class="tag">Web dev</span>
+        <span class="tag">Learning in public</span>
+      </div>
+    </div>
+    <div class="about-right" id="projects">
+      <p class="section-label">Projects</p>
+      <div class="accent-bar"></div>
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🥊</div>
+          <span class="badge-wip">In progress</span>
+        </div>
+        <div class="project-name">Fighter App</div>
+        <div class="project-desc">A platform bringing better data and fighter discovery to the world of combat sports. Built from scratch.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🌐</div>
+          <span class="badge-live">Live</span>
+        </div>
+        <div class="project-name">This site</div>
+        <div class="project-desc">My personal site — the first website I ever built. A warmup to learn the ropes.</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="contact" id="contact">
+    <p class="section-label">Contact</p>
+    <h2 class="contact-heading">Let's build<br><span class="contact-italic">something.</span></h2>
+    <p class="contact-sub">Open to conversations, collabs, and feedback.</p>
+    <div class="contact-btns">
+      <a href="mailto:lifshitz.tom@gmail.com" class="btn-teal">Email me</a>
+      <a href="https://github.com/ToomBruhX" target="_blank" class="btn-outline">GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Tom Lifshitz</p>
+    <p>Built from scratch</p>
+  </footer>
+
+</body>
+</html>
